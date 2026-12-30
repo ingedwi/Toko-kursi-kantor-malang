@@ -1,0 +1,295 @@
+/* ---------- Dasar ---------- */
+:root {
+  --navy: #0a1f44;
+  --blue: #001a85; /* biru dominan logo */
+  --soft: #f2f6fd;
+  --line: #dbe6f8;
+  --muted: #4a5670;
+  --accent: #f5b544;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  color: var(--navy);
+  font-family: Poppins, Arial, sans-serif;
+  line-height: 1.6;
+}
+main { flex: 1; }
+img { display: block; max-width: 100%; }
+h1, h2, h3 { font-family: Manrope, Arial, sans-serif; line-height: 1.25; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+section[hidden] { display: none; }
+.wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 44px; }
+
+/* ---------- Header ---------- */
+.header-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  min-height: 128px;
+}
+.logo { width: 100px; }
+nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+nav a {
+  padding: 10px 0;
+  border-bottom: 3px solid transparent;
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: none;
+}
+nav a:hover, nav a[aria-current] { border-color: var(--blue); }
+
+/* ---------- Tombol ---------- */
+.btn {
+  display: inline-block;
+  padding: 16px 30px;
+  border: 1px solid transparent;
+  border-radius: 40px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.btn-blue { background: var(--blue); border-color: #4a66d6; color: #fff; }
+.btn-line { border-color: #8fb4ea; color: #fff; }
+.btn-white { background: #fff; border-radius: 8px; color: var(--blue); }
+
+/* ---------- Hero ---------- */
+.hero {
+  color: #fff;
+  background:
+    linear-gradient(90deg, #0a1f44 26%, #0a1f44f2 38%, #0a1f4400 64%),
+    url("assets/hero.jpg") right center / auto 100% no-repeat,
+    var(--navy);
+}
+.hero .wrap { display: flex; align-items: center; min-height: 672px; }
+.hero-text { max-width: 600px; padding: 64px 0; }
+.hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.2rem); line-height: 1.2; }
+.hero p { max-width: 570px; margin: 28px 0 36px; font-size: 1.1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 34px;
+  margin-top: 38px;
+  padding-top: 22px;
+  border-top: 1px solid #ffffff33;
+  font-size: .9rem;
+  list-style: none;
+}
+.types li::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---------- Bagian isi ---------- */
+.section { padding: 64px 0 72px; }
+.section h2 { margin-bottom: 28px; font-size: 2.1rem; }
+.soft { background: var(--soft); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+.card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 10px 30px #0a1f4414;
+}
+.card img {
+  width: 100%;
+  aspect-ratio: 351 / 262;
+  border-bottom: 4px solid var(--blue);
+  object-fit: contain;
+}
+.card div { padding: 18px 22px 22px; }
+.card p, .tile p { margin-top: 6px; color: var(--muted); }
+.tile img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+/* ---------- Ajakan konsultasi ---------- */
+.cta { padding: 72px 0; background: var(--blue); color: #fff; text-align: center; }
+.cta h2 { font-size: 2.1rem; }
+.cta p { margin: 10px 0 28px; font-size: 1.15rem; }
+
+/* ---------- Halaman Kontak ---------- */
+.kontak-wrap { max-width: 1048px; }
+.kontak h2, .kontak .intro { text-align: center; }
+.section.kontak h2 { margin-bottom: 8px; }
+.intro { max-width: 520px; margin: 0 auto 32px; color: var(--muted); }
+.info { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.info-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--navy);
+  text-decoration: none;
+}
+.info-card:hover { border-color: var(--blue); }
+.info-card svg {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  padding: 11px;
+  border-radius: 50%;
+  background: var(--soft);
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.info-card span { display: block; flex: 1; min-width: 0; }
+.info-card small, .info-card strong, .info-card em { display: block; }
+.info-card small {
+  color: var(--muted);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.info-card strong { font-family: Manrope, Arial, sans-serif; line-height: 1.4; }
+.info-card em { margin-top: 4px; color: var(--blue); font-size: .85rem; font-style: normal; font-weight: 500; }
+.info-card b { color: var(--blue); }
+.peta {
+  display: block;
+  width: 100%;
+  height: 320px;
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px #0a1f4414;
+}
+
+/* ---------- Footer ---------- */
+.cm-footer {
+  border-top: 1px solid var(--line);
+  background: #fff;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.cm-wrap { max-width: 1112px; margin: 0 auto; padding: 48px 16px 24px; }
+.cm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; }
+.cm-footer h3 { margin-bottom: 12px; color: var(--navy); font-size: 16px; }
+.cm-footer ul { list-style: none; }
+.cm-footer a { color: var(--muted); text-decoration: none; }
+.cm-footer a:hover, .cm-footer a:focus { color: var(--navy); text-decoration: underline; }
+.cm-bottom {
+  margin-top: 32px;
+  padding: 16px 0 64px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+
+/* ---------- Tombol WhatsApp ---------- */
+.wa {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #00a86b;
+  box-shadow: 0 6px 18px #0004;
+  color: #fff;
+}
+
+/* ---------- Interaksi ---------- */
+.header { position: sticky; top: 0; z-index: 10; background: #fff; transition: box-shadow .2s; }
+.header.tergulir { box-shadow: 0 6px 20px #0a1f441f; }
+.header-in { min-height: 112px; }
+.btn, .wa, .card, .tile img, .info-card, nav a { transition: transform .2s, box-shadow .2s, filter .2s, border-color .2s; }
+.btn:hover { transform: translateY(-2px); filter: brightness(1.15); box-shadow: 0 8px 18px #0003; }
+.btn:active { transform: none; box-shadow: none; }
+.wa:hover { transform: scale(1.08); }
+.card, .tile { cursor: pointer; }
+.card:hover, .info-card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px #0a1f4429; }
+.tile:hover img { transform: translateY(-4px); box-shadow: 0 14px 28px #0a1f4433; }
+.lihat, .salin, .menu-btn {
+  padding: 8px 18px;
+  border: 1px solid var(--blue);
+  border-radius: 30px;
+  background: #fff;
+  color: var(--blue);
+  font: 500 .85rem Poppins, Arial, sans-serif;
+  cursor: pointer;
+}
+.lihat { margin-top: 14px; }
+.lihat:hover, .salin:hover, .menu-btn:hover { background: var(--blue); color: #fff; }
+.salin { display: block; margin: 16px auto 0; }
+.menu-btn { display: none; }
+.peta { position: relative; overflow: hidden; background: var(--soft); }
+.peta p { position: absolute; inset: 0; display: grid; place-content: center; padding: 20px; text-align: center; }
+.peta p a { color: var(--blue); font-weight: 700; }
+.peta iframe { position: relative; display: block; width: 100%; height: 100%; border: 0; }
+.detail {
+  width: min(560px, calc(100% - 32px));
+  max-height: calc(100vh - 32px);
+  margin: auto;
+  border: 0;
+  border-radius: 16px;
+  color: var(--navy);
+}
+.detail::backdrop { background: #0a1f44b3; }
+.detail img { width: 100%; max-height: 50vh; object-fit: contain; }
+.detail div { padding: 20px 24px 24px; }
+.detail p { margin: 6px 0 18px; color: var(--muted); }
+.detail .tutup {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+/* ---------- HP dan tablet ---------- */
+@media (max-width: 900px) {
+  .wrap { padding: 0 20px; }
+  .header-in { justify-content: center; padding-top: 16px; padding-bottom: 16px; }
+  .header-cta { display: none; }
+  nav { justify-content: center; gap: 4px 16px; font-size: .9rem; }
+  .hero {
+    background:
+      linear-gradient(to top, #0a1f4400 260px, #0a1f44 360px),
+      url("assets/hero.jpg") 68% bottom / auto 360px no-repeat,
+      var(--navy);
+  }
+  .hero .wrap { padding-bottom: 340px; }
+  .hero-text { padding: 48px 0 0; }
+}
+
+@media (max-width: 900px) {
+  .header-in { justify-content: space-between; min-height: 0; padding-top: 10px; padding-bottom: 10px; }
+  .logo { width: 72px; }
+  .menu-btn { display: block; }
+  nav { display: none; }
+  nav.buka { display: flex; flex-direction: column; width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
