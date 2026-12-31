@@ -31,6 +31,17 @@
 
   <!-- ===== HERO ===== -->
   <section id="beranda" class="hero">
+    <div class="slider">
+      <div class="slides">
+        <img src="assets/hero1.jpg" alt="Kursi kantor hitam dengan sandaran kepala di depan meja kerja">
+        <img src="assets/hero2.jpg" alt="Kursi ergonomis jaring abu-abu di ruang kerja rumah">
+      </div>
+      <div class="slider-nav">
+        <button type="button" class="titik" aria-label="Gambar 1" aria-current="true"></button>
+        <button type="button" class="titik" aria-label="Gambar 2"></button>
+        <button type="button" class="jeda" aria-label="Jeda slide otomatis">❚❚</button>
+      </div>
+    </div>
     <div class="wrap">
       <div class="hero-text">
         <h1>Solusi Furnitur Kantor Modern, Nyaman, dan Berkualitas</h1>
@@ -48,32 +59,100 @@
     </div>
   </section>
 
+  <!-- ===== DESKRIPSI SINGKAT (di Beranda) ===== -->
+  <section id="tentang" class="section tentang">
+    <div class="wrap dua-kolom">
+      <div>
+        <span class="label">Tentang Kursi Kantor</span>
+        <h2>Duduk nyaman, kerja lebih produktif</h2>
+        <p>Kursi Kantor merupakan furnitur yang dirancang untuk menunjang kenyamanan dan produktivitas selama bekerja. Dengan desain ergonomis, material berkualitas, serta fitur yang fungsional, kursi kantor membantu menciptakan posisi duduk yang nyaman dan mendukung suasana kerja yang profesional, baik di kantor maupun ruang kerja pribadi.</p>
+        <ul class="chip">
+          <li>Desain ergonomis</li>
+          <li>Material berkualitas</li>
+          <li>Fitur fungsional</li>
+        </ul>
+        <a class="btn btn-blue" href="#produk">Lihat Produk →</a>
+      </div>
+      <div class="bingkai">
+        <img src="assets/dominus.jpg" alt="Kursi kantor Dominus-H BL">
+      </div>
+    </div>
+  </section>
+
   <!-- ===== PRODUK ===== -->
   <section id="produk" class="section">
     <div class="wrap">
-      <h2>Produk kursi kantor</h2>
+      <h2>Kategori Produk</h2>
+      <div class="kategori" role="group" aria-label="Kategori produk">
+        <button type="button" data-kat="semua" aria-pressed="true">Semua</button>
+        <button type="button" data-kat="direktur" aria-pressed="false">Kursi Direktur</button>
+        <button type="button" data-kat="manager" aria-pressed="false">Kursi Manager</button>
+        <button type="button" data-kat="staff" aria-pressed="false">Kursi Staff</button>
+        <button type="button" data-kat="meeting" aria-pressed="false">Kursi Meeting</button>
+        <button type="button" data-kat="ergonomis" aria-pressed="false">Kursi Ergonomis</button>
+        <button type="button" data-kat="tamu" aria-pressed="false">Kursi Tamu Kantor</button>
+      </div>
       <div class="grid">
-        <article class="card">
-          <img src="assets/produkAbu.jpg" alt="Kursi jaring abu-abu">
+        <article class="card" data-kategori="direktur">
+          <img src="assets/dominus.jpg" alt="Dominus-H BL">
           <div>
-            <h3>Kursi jaring abu-abu</h3>
-            <p>Sandaran jaring, dudukan abu-abu, dan sandaran lengan.</p>
+            <h3>Dominus-H BL</h3>
+            <p>Sandaran tinggi berlapis bantalan hitam dengan kaki berwarna perak.</p>
           </div>
         </article>
-        <article class="card">
-          <img src="assets/produkHitam.jpg" alt="Kursi jaring hitam">
+        <article class="card" data-kategori="direktur">
+          <img src="assets/horizon.jpg" alt="Horizon H">
           <div>
-            <h3>Kursi jaring hitam</h3>
-            <p>Sandaran jaring, dudukan hitam, dan sandaran lengan.</p>
+            <h3>Horizon H</h3>
+            <p>Sandaran tinggi bergaris, sandaran lengan, dan kaki krom.</p>
           </div>
         </article>
-        <article class="card">
-          <img src="assets/produkPinggang.jpg" alt="Penyangga pinggang">
+        <article class="card" data-kategori="manager">
+          <img src="assets/volare.jpg" alt="Volare">
           <div>
-            <h3>Penyangga pinggang</h3>
-            <p>Tampak depan dengan bantalan penyangga pinggang.</p>
+            <h3>Volare</h3>
+            <p>Sandaran jaring hitam dengan dudukan dan sandaran lengan.</p>
           </div>
         </article>
+        <article class="card" data-kategori="manager">
+          <img src="assets/phantom.jpg" alt="Phantom">
+          <div>
+            <h3>Phantom</h3>
+            <p>Sandaran jaring dengan penyangga pinggang.</p>
+          </div>
+        </article>
+        <article class="card" data-kategori="staff">
+          <img src="assets/nexa.jpg" alt="NEXA-HR">
+          <div>
+            <h3>NEXA-HR</h3>
+            <p>Sandaran jaring hitam dengan sandaran kepala.</p>
+          </div>
+        </article>
+        <article class="card" data-kategori="staff">
+          <img src="assets/celine.jpg" alt="Celine">
+          <div>
+            <h3>Celine</h3>
+            <p>Sandaran jaring dengan bantalan penyangga pinggang.</p>
+          </div>
+        </article>
+        <article class="card" data-kategori="ergonomis">
+          <img src="assets/kat-ergonomis.jpg" alt="Kursi Ergonomis Abu-abu">
+          <div>
+            <h3>Kursi Ergonomis Abu-abu</h3>
+            <p>Sandaran kepala, punggung jaring, dan rangka berwarna perak.</p>
+          </div>
+        </article>
+        <article class="card" data-kategori="meeting">
+          <img src="assets/portofolio3.jpg" alt="Kursi Meeting Merah">
+          <div>
+            <h3>Kursi Meeting Merah</h3>
+            <p>Kursi berbantalan dengan kaki rangka, cocok di meja rapat.</p>
+          </div>
+        </article>
+        <div class="kosong" data-kategori="tamu" hidden>
+          <p><strong>Foto Kursi Tamu Kantor segera hadir.</strong></p>
+          <a class="btn btn-blue" href="https://wa.me/628113301819?text=Halo%20Cahaya%20Mustika%2C%20saya%20ingin%20bertanya%20tentang%20Kursi%20Tamu%20Kantor.">Tanya via WhatsApp</a>
+        </div>
       </div>
     </div>
   </section>
@@ -126,6 +205,81 @@
     </div>
   </section>
 
+  <!-- ===== KENAPA PILIH KAMI (di Beranda) ===== -->
+  <section id="kenapa" class="section kenapa">
+    <div class="wrap alasan">
+      <div class="alasan-kiri">
+        <span class="label">Kenapa Pilih Kami</span>
+        <h2>Bukan Sekadar Kursi, Ini Alasan Memilih Kami</h2>
+        <div class="orbit">
+          <img src="assets/horizon-transparan.png" alt="Kursi kantor Horizon H">
+          <span class="lencana satu">Ergonomis</span>
+          <span class="lencana dua">Nyaman</span>
+        </div>
+      </div>
+      <ol class="langkah">
+        <li>
+          <h3>Desain Ergonomis &amp; Nyaman</h3>
+          <p>Mendukung kenyamanan duduk dan aktivitas kerja sehari-hari.</p>
+        </li>
+        <li>
+          <h3>Material Berkualitas</h3>
+          <p>Menggunakan material pilihan dengan konstruksi yang kokoh dan tahan lama.</p>
+        </li>
+        <li>
+          <h3>Fitur yang Fungsional</h3>
+          <p>Dilengkapi fitur pengaturan untuk menunjang kebutuhan dan kenyamanan bekerja.</p>
+        </li>
+        <li>
+          <h3>Pilihan untuk Setiap Ruang</h3>
+          <p>Tersedia berbagai model kursi untuk kantor, ruang kerja, hingga kebutuhan eksekutif.</p>
+        </li>
+        <li>
+          <h3>Konsultasi Mudah</h3>
+          <p>Sampaikan kebutuhan kantor Anda lewat WhatsApp, kami bantu memilih model yang sesuai.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== FAQ (di Beranda) ===== -->
+  <section id="faq" class="section faq">
+    <div class="wrap faq-wrap">
+      <div class="faq-judul">
+        <span class="label">FAQ</span>
+        <h2>Pertanyaan yang sering diajukan</h2>
+        <p>Belum menemukan jawaban yang Anda cari? Tim kami siap membantu.</p>
+        <a class="btn btn-blue" href="https://wa.me/628113301819">Tanyakan ke Kami</a>
+      </div>
+      <div class="faq-daftar">
+        <details name="faq" open>
+          <summary>Jenis kursi kantor apa saja yang tersedia?</summary>
+          <p>Kategori kami: Kursi Direktur, Manager, Staff, Meeting, Ergonomis, dan Tamu Kantor.</p>
+        </details>
+        <details name="faq">
+          <summary>Bagaimana cara menanyakan harga dan stok?</summary>
+          <p>Kirim pesan ke WhatsApp <a href="https://wa.me/628113301819">+62 811-330-1819</a> dan sebutkan kursi yang Anda minati.</p>
+        </details>
+        <details name="faq">
+          <summary>Apakah bisa konsultasi untuk kebutuhan kantor?</summary>
+          <p>Bisa. Hubungi kami lewat WhatsApp dan sampaikan jenis serta jumlah kursi yang dibutuhkan.</p>
+        </details>
+        <details name="faq">
+          <summary>Di mana alamat kantor Cahaya Mustika?</summary>
+          <p>Jl. Penjernihan II No.7, RT.11/RW.6, Bend. Hilir, Jakarta Pusat 10210.</p>
+        </details>
+        <details name="faq">
+          <summary>Apakah instansi dan perusahaan bisa memesan?</summary>
+          <p>Bisa. Kami melayani kantor, instansi, dan perusahaan. Silakan hubungi kami lewat WhatsApp.</p>
+        </details>
+        <details name="faq">
+          <summary>Bagaimana cara melihat detail produk?</summary>
+          <p>Buka menu <a href="#produk">Produk</a>, lalu klik "Lihat detail" pada produk yang Anda minati.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== AJAKAN KONSULTASI (di Beranda) ===== -->
   <section id="ajakan" class="cta">
     <div class="wrap">
@@ -142,7 +296,7 @@
       <p class="intro">Hubungi kami lewat WhatsApp atau kunjungi kantor kami. Lokasinya ada di peta di bawah ini.</p>
       <div class="info">
         <a class="info-card" href="https://wa.me/628113301819">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
+          <svg class="ikon-wa" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M476.9 161.1C435 119.1 379.2 96 319.9 96C197.5 96 97.9 195.6 97.9 318C97.9 357.1 108.1 395.3 127.5 429L96 544L213.7 513.1C246.1 530.8 282.6 540.1 319.8 540.1L319.9 540.1C442.2 540.1 544 440.5 544 318.1C544 258.8 518.8 203.1 476.9 161.1zM319.9 502.7C286.7 502.7 254.2 493.8 225.9 477L219.2 473L149.4 491.3L168 423.2L163.6 416.2C145.1 386.8 135.4 352.9 135.4 318C135.4 216.3 218.2 133.5 320 133.5C369.3 133.5 415.6 152.7 450.4 187.6C485.2 222.5 506.6 268.8 506.5 318.1C506.5 419.9 421.6 502.7 319.9 502.7zM421.1 364.5C415.6 361.7 388.3 348.3 383.2 346.5C378.1 344.6 374.4 343.7 370.7 349.3C367 354.9 356.4 367.3 353.1 371.1C349.9 374.8 346.6 375.3 341.1 372.5C308.5 356.2 287.1 343.4 265.6 306.5C259.9 296.7 271.3 297.4 281.9 276.2C283.7 272.5 282.8 269.3 281.4 266.5C280 263.7 268.9 236.4 264.3 225.3C259.8 214.5 255.2 216 251.8 215.8C248.6 215.6 244.9 215.6 241.2 215.6C237.5 215.6 231.5 217 226.4 222.5C221.3 228.1 207 241.5 207 268.8C207 296.1 226.9 322.5 229.6 326.2C232.4 329.9 268.7 385.9 324.4 410C359.6 425.2 373.4 426.5 391 423.9C401.7 422.3 423.8 410.5 428.4 397.5C433 384.5 433 373.4 431.6 371.1C430.3 368.6 426.6 367.2 421.1 364.5z"/></svg>
           <span><small>WhatsApp</small><strong>+62 811-330-1819</strong><em>Chat via WhatsApp</em></span>
           <b aria-hidden="true">→</b>
         </a>
@@ -166,43 +320,32 @@
     <div class="cm-wrap">
       <div class="cm-grid">
         <div>
-          <h3>Cahaya Mustika</h3>
-          <p>Pilihan kursi kantor di Malang yang memadukan kenyamanan, fungsi, dan tampilan profesional.</p>
+          <img class="cm-logo" src="assets/logo-footer.png" alt="Cahaya Mustika Internesia">
+          <p>PT Cahaya Mustika Internesia, distributor mobile file merk Zeco untuk kantor, instansi, dan perusahaan.</p>
         </div>
         <div>
-          <h3>Menu</h3>
+          <h3>Informasi Perusahaan</h3>
           <ul>
-            <li>
-              <a href="#beranda">Beranda</a>
-            </li>
-            <li>
-              <a href="#produk">Produk</a>
-            </li>
-            <li>
-              <a href="#portofolio">Portofolio</a>
-            </li>
-            <li>
-              <a href="#artikel">Artikel</a>
-            </li>
-            <li>
-              <a href="#kontak">Kontak</a>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <h3>Produk</h3>
-          <ul>
-            <li>Kursi staf</li>
-            <li>Kursi manajer</li>
-            <li>Kursi rapat</li>
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#produk">Produk</a></li>
+            <li><a href="#portofolio">Portofolio</a></li>
+            <li><a href="#artikel">Artikel</a></li>
+            <li><a href="#kontak">Kontak Kami</a></li>
           </ul>
         </div>
         <div>
           <h3>Kontak</h3>
-          <p>Jl. Penjernihan II No.7, RT.11/RW.6, Bend. Hilir, Jakarta Pusat 10210<br>WhatsApp: +62 811-330-1819</p>
+          <a class="cm-item" href="https://wa.me/628113301819">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+            <span>+62 811-330-1819</span>
+          </a>
+          <div class="cm-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.7-7-11a7 7 0 0 1 14 0c0 5.3-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span>Jl. Penjernihan II No.7, RT.11/RW.6, Bend. Hilir, Kec. Tanah Abang, Kota Jakarta Pusat, DKI Jakarta 10210</span>
+          </div>
         </div>
       </div>
-      <div class="cm-bottom">© 2026 PT Cahaya Mustika Internesia</div>
+      <div class="cm-bottom">© 2026 PT Cahaya Mustika Internesia.</div>
     </div>
   </footer>
 
@@ -219,7 +362,7 @@
 
   <!-- ===== TOMBOL WHATSAPP ===== -->
   <a class="wa" href="https://wa.me/628113301819" aria-label="Chat WhatsApp">
-    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
+    <svg class="ikon-wa" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M476.9 161.1C435 119.1 379.2 96 319.9 96C197.5 96 97.9 195.6 97.9 318C97.9 357.1 108.1 395.3 127.5 429L96 544L213.7 513.1C246.1 530.8 282.6 540.1 319.8 540.1L319.9 540.1C442.2 540.1 544 440.5 544 318.1C544 258.8 518.8 203.1 476.9 161.1zM319.9 502.7C286.7 502.7 254.2 493.8 225.9 477L219.2 473L149.4 491.3L168 423.2L163.6 416.2C145.1 386.8 135.4 352.9 135.4 318C135.4 216.3 218.2 133.5 320 133.5C369.3 133.5 415.6 152.7 450.4 187.6C485.2 222.5 506.6 268.8 506.5 318.1C506.5 419.9 421.6 502.7 319.9 502.7zM421.1 364.5C415.6 361.7 388.3 348.3 383.2 346.5C378.1 344.6 374.4 343.7 370.7 349.3C367 354.9 356.4 367.3 353.1 371.1C349.9 374.8 346.6 375.3 341.1 372.5C308.5 356.2 287.1 343.4 265.6 306.5C259.9 296.7 271.3 297.4 281.9 276.2C283.7 272.5 282.8 269.3 281.4 266.5C280 263.7 268.9 236.4 264.3 225.3C259.8 214.5 255.2 216 251.8 215.8C248.6 215.6 244.9 215.6 241.2 215.6C237.5 215.6 231.5 217 226.4 222.5C221.3 228.1 207 241.5 207 268.8C207 296.1 226.9 322.5 229.6 326.2C232.4 329.9 268.7 385.9 324.4 410C359.6 425.2 373.4 426.5 391 423.9C401.7 422.3 423.8 410.5 428.4 397.5C433 384.5 433 373.4 431.6 371.1C430.3 368.6 426.6 367.2 421.1 364.5z"/></svg>
   </a>
 
   <script src="script.js"></script>

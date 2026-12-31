@@ -1,6 +1,6 @@
 // Tiap menu tampil sebagai halaman sendiri
 var HALAMAN = {
-  beranda: ['beranda', 'produk', 'ajakan'],
+  beranda: ['beranda', 'tentang', 'produk', 'kenapa', 'faq', 'ajakan'],
   produk: ['produk'],
   portofolio: ['portofolio'],
   artikel: ['artikel'],
@@ -18,6 +18,7 @@ function tampilkanHalaman() {
     if (link.hash === '#' + nama) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
+  document.body.classList.toggle('di-beranda', nama === 'beranda');
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
@@ -67,6 +68,8 @@ document.querySelectorAll('.card, .tile').forEach(function (item) {
     detail.querySelector('p').textContent = item.querySelector('p').textContent;
     detail.querySelector('a').href = 'https://wa.me/628113301819?text=' +
       encodeURIComponent('Halo Cahaya Mustika, saya ingin bertanya tentang ' + judul + '.');
+    // Di Beranda tombol WhatsApp pada produk disembunyikan dulu
+    detail.querySelector('a').hidden = !!item.closest('#produk') && !['#produk', '#portofolio', '#artikel'].includes(location.hash);
     detail.showModal();
   });
 });
@@ -83,4 +86,52 @@ salin.addEventListener('click', function () {
     salin.textContent = 'Nomor tersalin';
     setTimeout(function () { salin.textContent = 'Salin nomor WhatsApp'; }, 2000);
   }, gagal);
+});
+
+// Slide otomatis di hero beranda
+(function () {
+  var jalur = document.querySelector('.slides');
+  var titik = document.querySelectorAll('.titik');
+  var jeda = document.querySelector('.jeda');
+  var kurangiGerak = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var aktif = 0;
+  var dijeda = kurangiGerak;
+  var waktu;
+
+  function tampil(n) {
+    aktif = (n + titik.length) % titik.length;
+    jalur.style.transform = 'translateX(-' + aktif * 100 + '%)';
+    titik.forEach(function (t, i) {
+      if (i === aktif) t.setAttribute('aria-current', 'true');
+      else t.removeAttribute('aria-current');
+    });
+  }
+  // Ganti gambar tiap 5 detik
+  function mulai() {
+    clearInterval(waktu);
+    if (!dijeda) waktu = setInterval(function () { tampil(aktif + 1); }, 5000);
+  }
+  titik.forEach(function (t, i) {
+    t.addEventListener('click', function () { tampil(i); mulai(); });
+  });
+  jeda.addEventListener('click', function () {
+    dijeda = !dijeda;
+    jeda.textContent = dijeda ? '▶' : '❚❚';
+    jeda.setAttribute('aria-label', dijeda ? 'Putar slide otomatis' : 'Jeda slide otomatis');
+    mulai();
+  });
+  mulai();
+})();
+
+// Saring produk menurut kategori
+document.querySelectorAll('.kategori button').forEach(function (tombol) {
+  tombol.addEventListener('click', function () {
+    var kat = tombol.dataset.kat;
+    document.querySelectorAll('.kategori button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b === tombol);
+    });
+    document.querySelectorAll('#produk [data-kategori]').forEach(function (item) {
+      item.hidden = kat !== 'semua' && !item.dataset.kategori.split(' ').includes(kat);
+    });
+  });
 });
